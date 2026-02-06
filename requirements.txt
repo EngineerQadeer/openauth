@@ -1,0 +1,5 @@
+pyotp
+cryptography
+pydrive2
+click
+opencv-python
