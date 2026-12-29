@@ -1,70 +1,41 @@
 # OpenAuth CLI
 
-A universal, command-line-based Google Authenticator alternative written in Python.
+A universal, command line based Google Authenticator alternative written in Python.
 
 ## Features
-- 🔐 **Secure**: AES-256 encryption for your local vault.
-- ☁️ **Cloud Sync**: Backup and restore encrypted vaults via Google Drive.
-- 📦 **Portable**: Works on Windows, Linux, macOS, and Android (Termux).
-- 🧩 **Standard**: Compatible with RFC 6238 TOTP (Google Authenticator).
+-  **Secure**: AES-256 encryption for your local vault.
+-  **Cloud Sync**: Backup and restore encrypted vaults via Google Drive.
+-  **Portable**: Works on Windows, Linux, macOS, and Android (Termux).
+-  **Standard**: Compatible with RFC 6238 TOTP (Google Authenticator).
+# openauth CLI TOTP Authenticator
 
-## Installation
+A lightweight, cross platform **command line TOTP (Time based One Time Password) authenticator** built as an alternative to Google Authenticator. Works seamlessly on both **desktop terminals** and **Android (Termux)**.
 
-1. Clone the repository:
-   ```bash
-   git clone https://github.com/abdulqadeer/open-auth-cli.git
-   cd open-auth-cli
-   ```
+## Why I Built This
+I wanted a fast, minimal, terminal native MFA tool that doesn't require opening a heavy mobile app and I wanted to understand how TOTP based authentication works under the hood.
 
-2. Install dependencies:
-   ```bash
-   pip install -r requirements.txt
-   ```
+## Features
+- Generates standard **TOTP 6 digit codes** compatible with Google Authenticator / standard 2FA flows
+- Runs smoothly in **Linux / Windows / macOS** and **Termux (Android)**
+- Lightweight CLI workflow for quick access to authentication codes
+- Easy to inspect, extend, and integrate into personal security workflows
+
+## Security Concepts Applied
+- Time based One Time Password (**TOTP**) generation
+- Secret key handling and MFA workflow basics
+- Terminal first security tooling
 
 ## Usage
 
-### Local Commands
+```bash
+git clone https://github.com/EngineerQadeer/openauth.git
+cd openauth
+# run command here
+Future Improvements
+Encrypted local vault for stored secrets (passphrase-protected)
+Copy-to-clipboard support for generated codes
+QR code import/export support
 
-- **Add an account**:
-  ```bash
-  python open_auth.py add --issuer Google --user me@gmail.com --secret JBSWY3DPEHPK3PXP
-  ```
-
-- **List accounts**:
-  ```bash
-  python open_auth.py list
-  ```
-
-- **Get a code**:
-  ```bash
-  python open_auth.py get Google
-  ```
-
-- **Delete an account**:
-  ```bash
-  python open_auth.py delete Google
-  ```
-
-### Cloud Sync Setup
-
-To use the `backup` and `restore` features, you need to set up Google Drive API access:
-
-1. Go to the [Google Cloud Console](https://console.cloud.google.com/).
-2. Create a new project.
-3. Enable the **Google Drive API**.
-4. Create credentials (OAuth 2.0 Client ID) for a **Desktop App**.
-5. Download the JSON file, rename it to `client_secrets.json`, and place it in this folder.
-
-- **Backup**:
-  ```bash
-  python open_auth.py backup
-  ```
-
-- **Restore**:
-  ```bash
-  python open_auth.py restore
-  ```
-
-## Security
-- Your secrets are encrypted with a key derived from your master password using PBKDF2 and AES (Fernet).
-- Only the *encrypted* vault is uploaded to Google Drive. Google cannot read your secrets.
+Author
+Engineer Qadeer, Focused on Cybersecurity & Security Automation
+LinkedIn: https://www.linkedin.com/in/engineerqadeer
